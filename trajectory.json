@@ -1,0 +1,107 @@
+{
+  "query": "Підбери рейс Варшава -> Берлін на 2026-12-22, готель у Берліні на 3 ночі та порахуй бюджет.",
+  "started_at": "2026-12-18T10:28:34.028999+00:00",
+  "status": "completed",
+  "total_events": 9,
+  "events": [
+    {
+      "timestamp": "2026-12-18T10:28:35.128566+00:00",
+      "step": 1,
+      "event_type": "llm_response",
+      "payload": {
+        "tool_calls": [
+          "search_flights",
+          "search_hotels"
+        ],
+        "text_preview": "[]"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.129315+00:00",
+      "step": 1,
+      "event_type": "tool_call",
+      "payload": {
+        "tool": "search_flights",
+        "args": {
+          "origin": "Варшава",
+          "departure_date": "2026-12-22",
+          "destination": "Берлін",
+          "cabin_class": "economy"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.132202+00:00",
+      "step": 1,
+      "event_type": "tool_result",
+      "payload": {
+        "tool": "search_flights",
+        "result": "{\"status\": \"ok\", \"data\": {\"departure_date\": \"2026-12-22\", \"flights\": [{\"flight_id\": \"LH-1491\", \"origin\": \"Варшава\", \"destination\": \"Берлін\", \"cabin_class\": \"economy\", \"price_eur\": 140.0}]}}"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.132257+00:00",
+      "step": 1,
+      "event_type": "tool_call",
+      "payload": {
+        "tool": "search_hotels",
+        "args": {
+          "nights": 3,
+          "city": "Берлін"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.132730+00:00",
+      "step": 1,
+      "event_type": "tool_result",
+      "payload": {
+        "tool": "search_hotels",
+        "result": "{\"status\": \"ok\", \"data\": {\"hotels\": [{\"hotel_id\": \"HTL-BER-01\", \"city\": \"Берлін\", \"name\": \"Motel One Berlin\", \"stars\": 3, \"price_per_night_eur\": 115.0, \"nights\": 3, \"total_hotel_eur\": 345.0}, {\"hotel_id\": \"HTL-BER-02\", \"city\": \"Берлін\", \"name\": \"NH Collection Berlin\", \"stars\": 4, \"price_per_night_eu"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.894514+00:00",
+      "step": 2,
+      "event_type": "llm_response",
+      "payload": {
+        "tool_calls": [
+          "calculate_trip_budget"
+        ],
+        "text_preview": "[]"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.896077+00:00",
+      "step": 2,
+      "event_type": "tool_call",
+      "payload": {
+        "tool": "calculate_trip_budget",
+        "args": {
+          "nights": 3,
+          "hotel_price_per_night_eur": 115,
+          "flight_cost_eur": 140
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:35.896630+00:00",
+      "step": 2,
+      "event_type": "tool_result",
+      "payload": {
+        "tool": "calculate_trip_budget",
+        "result": "{\"status\": \"ok\", \"data\": {\"flight_eur\": 140.0, \"hotel_total_eur\": 345.0, \"per_diem_total_eur\": 260.0, \"total_budget_eur\": 745.0}}"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:28:37.474182+00:00",
+      "step": 3,
+      "event_type": "llm_response",
+      "payload": {
+        "tool_calls": [],
+        "text_preview": "Ось підібрані варіанти та розрахунок бюджету для вашого відрядження за маршрутом **Варшава — Берлін** на **2026-12-22** (3 ночі):\n\n### 1. Авіарейс\n* **Маршрут:** Варшава ✈️ Берлін\n* **Дата:** 2026-12-"
+      }
+    }
+  ],
+  "final_answer": "Ось підібрані варіанти та розрахунок бюджету для вашого відрядження за маршрутом **Варшава — Берлін** на **2026-12-22** (3 ночі):\n\n### 1. Авіарейс\n* **Маршрут:** Варшава ✈️ Берлін\n* **Дата:** 2026-12-22\n* **Рейс:** LH-1491 (Економклас)\n* **Вартість:** **140 EUR**\n\n### 2. Готель у Берліні\n (на 3 ночі)\n* **Варіант 1:** *Motel One Berlin* (3 зірки) — 115 EUR за ніч (загалом **345 EUR**)\n* **Варіант 2:** *NH Collection Berlin* (4 зірки) — 165 EUR за ніч (загалом **495 EUR**)\n\n*(Для розрахунку бюджету нижче використано вартість готелю Motel One Berlin — 115 EUR/ніч).*\n\n### 3. Загальний бюджет поїздки\n* **Переліт:** 140 EUR\n* **Готель (3 ночі):** 345 EUR\n* **Добові:** 260 EUR\n* **Загальна сума:** **745 EUR** \n\nБажаєте забронювати цей рейс і готель?"
+}
